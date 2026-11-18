@@ -58,7 +58,8 @@ export function Sidebar() {
               </NavLink>
 
               <NavLink
-                to={RoutesNames.productsConsult}
+                to={RoutesNames.products}
+                end
                 className={({ isActive }) =>
                   `mr-nav-subitem ${isActive ? 'active' : ''}`
                 }

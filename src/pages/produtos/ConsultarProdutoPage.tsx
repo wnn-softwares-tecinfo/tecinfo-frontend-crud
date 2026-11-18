@@ -11,11 +11,6 @@ import { ProductTable } from '../../components/products/ProductTable';
 import { RoutesNames, getProductDetailsRoute } from '../../globals';
 import { getErrorMessage } from '../../utils/errorHandler';
 
-/**
- * Página de Consulta de Produtos (SOLID - SRP).
- * Orquestra filtros, queries do RTK Query e ações de exclusão/estoque,
- * delegando a renderização visual para ProductFilters e ProductTable.
- */
 export function ConsultarProdutoPage() {
   const navigate = useNavigate();
   const [busca, setBusca] = useState('');

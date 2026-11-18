@@ -18,7 +18,7 @@ export function LoginPage() {
 
     try {
       await login({ email, senha }).unwrap();
-      navigate(RoutesNames.productsRegister);
+      navigate(RoutesNames.products);
     } catch (err: unknown) {
       setErroMsg(getErrorMessage(err, 'Falha ao autenticar. Verifique suas credenciais.'));
     }

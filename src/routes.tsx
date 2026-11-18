@@ -12,11 +12,11 @@ import { RoutesNames } from './globals';
  * Estrutura:
  * 1. Rota Pública (/login) -> LoginPage isolada sem sidebar.
  * 2. Rotas Protegidas (/) -> MainLayout (Header + Sidebar) que renderiza os filhos via <Outlet />:
- *    - / -> Redireciona para /products/register
- *    - /products -> Redireciona para /products/register
- *    - /products/register -> CadastrarProdutoPage
- *    - /products/consult -> ConsultarProdutoPage
+ *    - / -> Redireciona para /products (Listagem / Consulta)
+ *    - /products -> ConsultarProdutoPage (Página unificada de Consulta e Listagem)
+ *    - /products/register -> CadastrarProdutoPage (Cadastro de Produto)
  *    - /products/:id -> ProdutoDetalhesPage (Edição/Detalhes via ProductForm)
+ *    - /products/consult -> Redireciona para /products (Retrocompatibilidade)
  * 3. Fallback (*) -> Redireciona para /login
  */
 export const router = createBrowserRouter([
@@ -31,25 +31,30 @@ export const router = createBrowserRouter([
     path: RoutesNames.home,
     element: <MainLayout />,
     children: [
+      // Raiz '/' direciona para a tela principal de produtos
       {
         index: true,
-        element: <Navigate to={RoutesNames.productsRegister} replace />,
+        element: <Navigate to={RoutesNames.products} replace />,
       },
+      // Página principal de produtos: Consulta e Listagem unificada em '/products'
       {
         path: RoutesNames.products,
-        element: <Navigate to={RoutesNames.productsRegister} replace />,
+        element: <ConsultarProdutoPage />,
       },
+      // Cadastro de novo produto: '/products/register'
       {
         path: RoutesNames.productsRegister,
         element: <CadastrarProdutoPage />,
       },
-      {
-        path: RoutesNames.productsConsult,
-        element: <ConsultarProdutoPage />,
-      },
+      // Detalhes / Edição: '/products/:id'
       {
         path: RoutesNames.productDetails,
         element: <ProdutoDetalhesPage />,
+      },
+      // Redirecionamento de compatibilidade: '/products/consult' -> '/products'
+      {
+        path: 'products/consult',
+        element: <Navigate to={RoutesNames.products} replace />,
       },
     ],
   },

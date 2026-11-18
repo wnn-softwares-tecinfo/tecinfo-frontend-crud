@@ -55,7 +55,7 @@ export function ProdutoDetalhesPage() {
           <h2 className="mr-page-title">PRODUTO NÃO ENCONTRADO</h2>
           <button
             type="button"
-            onClick={() => navigate(RoutesNames.productsConsult)}
+            onClick={() => navigate(RoutesNames.products)}
             className="mr-btn-outline"
           >
             ← Voltar para Consulta
@@ -77,7 +77,7 @@ export function ProdutoDetalhesPage() {
       isSuccess={isUpdateSuccess}
       error={updateError}
       successMessage={`Produto "${produto.nomeProduto}" atualizado com sucesso!`}
-      onCancel={() => navigate(RoutesNames.productsConsult)}
+      onCancel={() => navigate(RoutesNames.products)}
     />
   );
 }

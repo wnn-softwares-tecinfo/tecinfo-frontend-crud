@@ -8,10 +8,7 @@ interface ProductFiltersProps {
   onToggleJson: () => void;
 }
 
-/**
- * Componente de filtros para a listagem de produtos (SOLID - SRP).
- * Isola a barra de pesquisa, seleção de famílias e visualizador didático.
- */
+
 export function ProductFilters({
   busca,
   onBuscaChange,
@@ -28,7 +25,7 @@ export function ProductFilters({
           type="text"
           value={busca}
           onChange={(e) => onBuscaChange(e.target.value)}
-          placeholder="🔍 Buscar por nome, código (ex: 00085) ou código de barras..."
+          placeholder="Buscar por nome, código (ex: 00085) ou código de barras..."
         />
       </div>
 

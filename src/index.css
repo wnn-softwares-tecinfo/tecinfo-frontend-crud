@@ -20,6 +20,15 @@
   padding: 0;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Trava o scroll da janela global */
+}
+
 body {
   font-family: var(--mr-font);
   background-color: var(--mr-bg-app);
@@ -27,18 +36,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* =====================================================================
-   SHELL E LAYOUT PRINCIPAL (HEADER + SIDEBAR + CONTEÚDO)
-===================================================================== */
+
 .mr-app-shell {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
 }
 
 /* HEADER SUPERIOR */
 .mr-header {
   height: 90px;
+  flex-shrink: 0; /* Header fixo no topo */
   background-color: var(--mr-bg-card);
   border-bottom: 2px solid #e5e7eb;
   display: flex;
@@ -126,17 +136,18 @@ body {
 .mr-body-layout {
   display: flex;
   flex: 1;
+  min-height: 0; /* IMPRESCINDÍVEL: permite que os filhos usem scroll interno sem estourar o layout */
+  overflow: hidden;
 }
 
-/* =====================================================================
-   SIDEBAR (MENU LATERAL CONFORME O MOCKUP)
-===================================================================== */
 .mr-sidebar {
   width: 230px;
   background-color: #ffffff;
   border-right: 2px solid #e5e7eb;
   padding-top: 10px;
   flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto; /* Scroll independente para o menu caso haja muitas opções */
 }
 
 .mr-sidebar-nav {
@@ -234,9 +245,31 @@ body {
 
 .mr-content-area {
   flex: 1;
-  padding: 15px 25px;
+  height: 100%;
+  min-height: 0;
+  padding: 20px 30px;
   background-color: #ffffff;
-  overflow-y: auto;
+  overflow-y: auto; /* O ÚNICO local com scroll bar */
+  overflow-x: hidden;
+  scrollbar-gutter: stable; /* Mantém o gutter reservado para evitar pulo de layout entre telas */
+}
+
+/* Barra de rolagem contida, elegante e moderna */
+.mr-content-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mr-content-area::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.mr-content-area::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.mr-content-area::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .mr-page-container {
@@ -686,7 +719,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
   background-color: var(--mr-bg-app);
   padding: 20px;
 }
