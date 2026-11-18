@@ -1,85 +1,19 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import type { LoginDTO, RespostaLoginDTO, Usuario } from '../types/usuario.types';
+import type {
+  Produto,
+  CriarProdutoDTO,
+  AtualizarProdutoDTO,
+  FiltrosProduto,
+} from '../types/produto.types';
+import { setCredenciais } from '../store/authSlice';
 
-// =====================================================================
-// 📦 TIPAGENS DOS MODELOS E DTOs (PT-BR)
-// =====================================================================
-
-export interface LoginDTO {
-  email: string;
-  senha: string;
-}
-
-export interface RespostaLoginDTO {
-  token: string;
-  usuario: {
-    id: string;
-    nome: string;
-    email: string;
-    cargo: 'ADMIN' | 'VENDEDOR';
-  };
-}
-
-export interface Usuario {
-  id: string;
-  nome: string;
-  email: string;
-  cargo: 'ADMIN' | 'VENDEDOR';
-  ativo: boolean;
-}
-
-export interface Produto {
-  id: string;
-  codigoBarras: string;
-  codigo: string;
-  nomeProduto: string;
-  marca: string;
-  familia: string;
-  fornecedor: string;
-  custo: number;
-  promocional: boolean;
-  precoVenda: number;
-  descontoAvista: number;
-  precoPrazo: number;
-  taxaLucro: number;
-  estoqueMinimo: number;
-  estoqueAtual: number;
-  unidade: string;
-  validade?: string;
-  garantia?: string;
-}
-
-export interface CriarProdutoDTO {
-  codigoBarras: string;
-  codigo?: string;
-  nomeProduto: string;
-  marca?: string;
-  familia?: string;
-  fornecedor?: string;
-  custo: number;
-  promocional?: boolean;
-  precoVenda: number;
-  descontoAvista?: number;
-  precoPrazo?: number;
-  taxaLucro?: number;
-  estoqueMinimo?: number;
-  estoqueAtual?: number;
-  unidade?: string;
-  validade?: string;
-  garantia?: string;
-}
-
-export interface FiltrosProduto {
-  busca?: string;
-  familia?: string;
-  promocional?: boolean;
-}
 
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({
     baseUrl: 'http://localhost:3000/api',
     prepareHeaders: (headers) => {
-      // Injeta automaticamente o token JWT salvo no localStorage
       const token = localStorage.getItem('token');
       if (token) {
         headers.set('authorization', `Bearer ${token}`);
@@ -96,15 +30,14 @@ export const api = createApi({
         method: 'POST',
         body: credenciais,
       }),
-      async onQueryStarted(_arg, { queryFulfilled }) {
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
           if (data?.token) {
-            localStorage.setItem('token', data.token);
-            localStorage.setItem('usuario', JSON.stringify(data.usuario));
+            dispatch(setCredenciais(data));
           }
         } catch {
-          // Erro de login tratado pelo componente consumidor
+          // Erro tratado no componente
         }
       },
       invalidatesTags: ['Usuario'],
@@ -120,7 +53,7 @@ export const api = createApi({
       providesTags: ['Vendedor'],
     }),
 
-    // --- PRODUTOS ---
+    // --- PRODUTOS (CRUD COMPLETO) ---
     getProdutos: builder.query<Produto[], FiltrosProduto | void>({
       query: (filtros) => {
         if (!filtros) return '/produtos';
@@ -144,7 +77,7 @@ export const api = createApi({
 
     getProdutoById: builder.query<Produto, string | number>({
       query: (id) => `/produtos/${id}`,
-      providesTags: (_result, _error, id) => [{ type: 'Produto', id }],
+      providesTags: (_result, _error, id) => [{ type: 'Produto', id: String(id) }],
     }),
 
     getProdutoByCodigo: builder.query<Produto, string>({
@@ -169,7 +102,7 @@ export const api = createApi({
       invalidatesTags: [{ type: 'Produto', id: 'LIST' }],
     }),
 
-    atualizarProduto: builder.mutation<Produto, { id: string; dados: Partial<CriarProdutoDTO> }>({
+    atualizarProduto: builder.mutation<Produto, { id: string; dados: AtualizarProdutoDTO }>({
       query: ({ id, dados }) => ({
         url: `/produtos/${id}`,
         method: 'PUT',
@@ -203,7 +136,6 @@ export const api = createApi({
   }),
 });
 
-// Hooks automáticos gerados pelo RTK Query
 export const {
   useLoginMutation,
   useGetUsuariosQuery,

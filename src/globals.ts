@@ -1,11 +1,17 @@
+
 export const RoutesNames = {
+  // Rotas Globais
   home: '/',
   login: '/login',
-  productsRegister: '/products',
-  clientRegister: '/client',
-  budget: '/budget',
-  consultBudget: '/consult-budget',
-  budgetView: '/budget-view',
-  sales: '/sales',
-  authlogin: '/api/v1/auth/login',
-}
+
+  // Módulo Products
+  products: '/products',
+  productsRegister: '/products/register',
+  productsConsult: '/products/consult',
+  productDetails: '/products/:id',
+} as const;
+
+export const getProductDetailsRoute = (id: string | number) => `/products/${id}`;
+
+
+export const getProductByIdRoute = getProductDetailsRoute;
