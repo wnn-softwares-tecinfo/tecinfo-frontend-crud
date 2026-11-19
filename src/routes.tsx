@@ -51,11 +51,6 @@ export const router = createBrowserRouter([
         path: RoutesNames.productDetails,
         element: <ProdutoDetalhesPage />,
       },
-      // Redirecionamento de compatibilidade: '/products/consult' -> '/products'
-      {
-        path: 'products/consult',
-        element: <Navigate to={RoutesNames.products} replace />,
-      },
     ],
   },
 

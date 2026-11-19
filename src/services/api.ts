@@ -1,12 +1,12 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { LoginDTO, RespostaLoginDTO, Usuario } from '../types/usuario.types';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import type { LoginDTO, RespostaLoginDTO, Usuario } from '../types/usuario.types'
 import type {
   Produto,
   CriarProdutoDTO,
   AtualizarProdutoDTO,
   FiltrosProduto,
-} from '../types/produto.types';
-import { setCredenciais } from '../store/authSlice';
+} from '../types/produto.types'
+import { setCredenciais } from '../store/authSlice'
 
 
 export const api = createApi({
@@ -14,11 +14,11 @@ export const api = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: 'http://localhost:3000/api',
     prepareHeaders: (headers) => {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem('token')
       if (token) {
-        headers.set('authorization', `Bearer ${token}`);
+        headers.set('authorization', `Bearer ${token}`)
       }
-      return headers;
+      return headers
     },
   }),
   tagTypes: ['Usuario', 'Produto', 'Vendedor'],
@@ -32,9 +32,9 @@ export const api = createApi({
       }),
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
-          const { data } = await queryFulfilled;
+          const { data } = await queryFulfilled
           if (data?.token) {
-            dispatch(setCredenciais(data));
+            dispatch(setCredenciais(data))
           }
         } catch {
           // Erro tratado no componente
@@ -56,22 +56,22 @@ export const api = createApi({
     // --- PRODUTOS (CRUD COMPLETO) ---
     getProdutos: builder.query<Produto[], FiltrosProduto | void>({
       query: (filtros) => {
-        if (!filtros) return '/produtos';
-        const params = new URLSearchParams();
-        if (filtros.busca) params.append('busca', filtros.busca);
-        if (filtros.familia) params.append('familia', filtros.familia);
+        if (!filtros) return '/produtos'
+        const params = new URLSearchParams()
+        if (filtros.busca) params.append('busca', filtros.busca)
+        if (filtros.familia) params.append('familia', filtros.familia)
         if (filtros.promocional !== undefined) {
-          params.append('promocional', String(filtros.promocional));
+          params.append('promocional', String(filtros.promocional))
         }
-        const qs = params.toString();
-        return qs ? `/produtos?${qs}` : '/produtos';
+        const qs = params.toString()
+        return qs ? `/produtos?${qs}` : '/produtos'
       },
       providesTags: (result) =>
         result
           ? [
-              ...result.map(({ id }) => ({ type: 'Produto' as const, id })),
-              { type: 'Produto', id: 'LIST' },
-            ]
+            ...result.map(({ id }) => ({ type: 'Produto' as const, id })),
+            { type: 'Produto', id: 'LIST' },
+          ]
           : [{ type: 'Produto', id: 'LIST' }],
     }),
 
@@ -102,7 +102,7 @@ export const api = createApi({
       invalidatesTags: [{ type: 'Produto', id: 'LIST' }],
     }),
 
-    atualizarProduto: builder.mutation<Produto, { id: string; dados: AtualizarProdutoDTO }>({
+    atualizarProduto: builder.mutation<Produto, { id: string, dados: AtualizarProdutoDTO }>({
       query: ({ id, dados }) => ({
         url: `/produtos/${id}`,
         method: 'PUT',
@@ -114,7 +114,7 @@ export const api = createApi({
       ],
     }),
 
-    atualizarEstoque: builder.mutation<Produto, { id: string; quantidadeDelta: number }>({
+    atualizarEstoque: builder.mutation<Produto, { id: string, quantidadeDelta: number }>({
       query: ({ id, quantidadeDelta }) => ({
         url: `/produtos/${id}/estoque`,
         method: 'PATCH',
@@ -134,7 +134,7 @@ export const api = createApi({
       invalidatesTags: [{ type: 'Produto', id: 'LIST' }],
     }),
   }),
-});
+})
 
 export const {
   useLoginMutation,
@@ -149,4 +149,4 @@ export const {
   useAtualizarProdutoMutation,
   useAtualizarEstoqueMutation,
   useExcluirProdutoMutation,
-} = api;
+} = api

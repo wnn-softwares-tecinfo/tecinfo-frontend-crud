@@ -3,8 +3,7 @@ import { ProductForm } from '../../components/products/ProductForm';
 import type { CriarProdutoDTO } from '../../types/produto.types';
 
 export function CadastrarProdutoPage() {
-  const [criarProduto, { isLoading, isSuccess, error, data: produtoCriado }] =
-    useCriarProdutoMutation();
+  const [criarProduto, { isLoading, isSuccess, error, data: produtoCriado }] = useCriarProdutoMutation()
 
   const handleCreate = async (values: CriarProdutoDTO) => {
     await criarProduto({
